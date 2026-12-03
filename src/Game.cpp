@@ -35,6 +35,15 @@ void Game::render()
 void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 {
     board->mouseButtonPressed(event);
+
+
+    if (game_state == MENU) 
+    {
+        if (host_button->getGlobalBounds().contains(sf::Vector2f(event->position))) 
+        {
+
+        }
+    }
 }
 
 void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
