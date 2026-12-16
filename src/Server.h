@@ -11,21 +11,23 @@
 #include <mutex>
 
 #include <memory>
-
+class Server
+{
 public:
 
-void init();
-void run();
-void listen(sf::TcpSocket& c_socket);
-void send(std::string buffer, sf::TcpSocket& c_socket);
-void input();
+	void init();
+	void run();
+	void listen(sf::TcpSocket& c_socket);
+	void send(std::string buffer, sf::TcpSocket& c_socket);
+	void input();
 
 private:
 
-std::vector<std::thread> workers;
-std::vector<std::unique_ptr<sf::TcpSocket>> connections;
+	std::vector<std::thread> workers;
+	std::vector<std::unique_ptr<sf::TcpSocket>> connections;
 
-std::unique_ptr<sf::TcpListener> listener;
+	std::unique_ptr<sf::TcpListener> listener;
 
-bool running = true;
-std::mutex mutex;
+	bool running = true;
+	std::mutex mutex;
+};

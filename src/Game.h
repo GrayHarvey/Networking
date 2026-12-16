@@ -3,10 +3,16 @@
 
 #include <SFML/Graphics.hpp>
 #include "Board.h"
-
+#include "Server.h"
+#include "Client.h"
+enum GAMESTATE
+{
+	MENU,
+	GAME
+};
 class Game
 {
- public:
+public:
 	Game(sf::RenderWindow& window);
 	~Game();
 	bool init();
@@ -18,9 +24,15 @@ class Game
 	void keyReleased(const sf::Event::KeyReleased* event);
 	void mouseMoved(const sf::Event::MouseMoved* event);
 
- private:
-	sf::RenderWindow& window;
+private:
 
+	sf::RenderWindow& window;
+	std::shared_ptr<Client> client;
+	std::shared_ptr<Server> server;
 	std::shared_ptr<Board> board;
+	sf::Font font{ "../Data/Fonts/OpenSans-Bold.ttf" };
+	sf::Text host_button{ font, "Host Game" };
+	sf::Text join_button{ font, "Join Game" };
+	GAMESTATE game_state = MENU;
 };
 
