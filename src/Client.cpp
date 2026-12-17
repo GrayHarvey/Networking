@@ -1,27 +1,28 @@
+#include "Client.h"
 
-
-void Client::connect() :
+void Client::connect()
 {
 
 	if (socket == nullptr)
 	{
-       socket = std::makeunique<sf::TcpSocket>();
+		socket = std::make_unique<sf::TcpSocket>();
 	}
 
 	if (socket->connect(*sf::IpAddress::fromString("127.0.0.1"), 53000) == sf::Socket::Status::Done)
 	{
-		std::cout << "Youre connected!" << std:endl;
+		std::cout << "Youre connected!" << std::endl;
 		connected = true;
 	}
 	else
 	{
-		std::cout << "failed to connect to 127.0.0.1::53000" << std:end;
+		std::cout << "failed to connect to 127.0.0.1::53000" << std::endl;
 	}
+}
 	void Client::input()
 	{
-	  while (running)
+		while (running)
 	  {
-		  std::string str
+		  std::string str;
 		  std::getline(std::cin, str);
 		  std::cin.clear();
 
@@ -33,14 +34,14 @@ void Client::connect() :
 	}
 	void Client::run()
 	{
-		safe_cast = true;
-		std::thread input_thread([&](input();});
+		running = true;
+		std::thread input_thread([&]{input(); });
 		input_thread.detach();
 
 		while (running)
-		{ 
+		{
 			char static_buffer[1028];
-			while )connected)
+			while (connected)
 			{
 				std::size_t received;
 				sf::Socket::Status status = socket->receive(static_buffer, 1028, received);
@@ -55,7 +56,8 @@ void Client::connect() :
 				else
 				{
 					if (received < 1028) static_buffer[received] = '\0';
+					std::cout << static_buffer << std::endl;
 				}
 			}
-	}
-}
+	}	}	
+	  

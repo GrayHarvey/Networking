@@ -7,11 +7,13 @@
 #include <atomic>
 
 #include <thread>
+
+#include <mutex>
 class Client
 {
 public:
 	void connect();
-	void imput();
+	void input();
 	void run();
 	std::atomic<bool> running = false;
 	std::atomic<bool> connected = false;
